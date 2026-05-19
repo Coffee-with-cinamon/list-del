@@ -1,0 +1,457 @@
+/* App.css или index.css */
+
+/* Импорт шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Сброс стилей и базовые настройки */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Корневой контейнер приложения */
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Основной контейнер App */
+.app {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Стили для компонента Todos (добавление задач) */
+.addTodos {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.todo-input {
+  width: 70%;
+  padding: 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+}
+
+.todo-input:focus {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.todo-input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+.add-btn {
+  margin-left: 15px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #667eea;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  background: #f8f9fa;
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* Стили для DisplayTodos (фильтры и список) */
+.displaytodos {
+  padding: 30px;
+  background: white;
+}
+
+/* Кнопки фильтрации */
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  padding: 12px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #667eea;
+  border-radius: 50px;
+  background: transparent;
+  color: #667eea;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.buttons button:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.buttons button:active {
+  transform: translateY(0);
+}
+
+/* Стили для списка задач */
+.displaytodos ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 5px;
+}
+/* Скроллбар */
+.displaytodos ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+.displaytodos ul::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.displaytodos ul::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+.displaytodos ul::-webkit-scrollbar-thumb:hover {
+  background: #764ba2;
+}
+
+/* Карточка задачи */
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  border-color: #667eea;
+}
+
+.card:hover::before {
+  transform: scaleY(1);
+}
+
+/* Текстовое поле задачи */
+.card textarea {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  resize: none;
+  font-family: 'Poppins', sans-serif;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+.card textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.card textarea:disabled {
+  background: #f8f9fa;
+  color: #333;
+  border-color: #e0e0e0;
+}
+
+/* Группа кнопок */
+.btns {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btns button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #f8f9fa;
+  color: #667eea;
+}
+
+.btns button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btns button:active {
+  transform: translateY(0);
+}
+
+.btns button:first-child:hover {
+  background: #667eea;
+  color: white;
+}
+
+.btns button:nth-child(2):hover {
+  background: #28a745;
+  color: white;
+}
+
+.btns button:last-child:hover {
+  background: #dc3545;
+  color: white;
+}
+/* Бейдж выполнено */
+.completed {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: pulse 0.5s ease;
+}
+
+/* Стили для выполненных задач */
+.card:has(textarea[disabled]) {
+  opacity: 0.8;
+  background: #f8f9fa;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .addTodos {
+    padding: 30px 20px;
+  }
+
+  .todo-input {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .add-btn {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .displaytodos {
+    padding: 20px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .buttons button {
+    padding: 8px 20px;
+    font-size: 12px;
+  }
+
+  .card {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .card textarea {
+    width: 100%;
+  }
+
+  .btns {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .completed {
+    top: 5px;
+    right: 5px;
+    font-size: 9px;
+    padding: 2px 8px;
+  }
+}
+
+/* Дополнительные эффекты */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Стили для пустого состояния */
+.displaytodos ul:empty::before {
+  content: "✨ Нет задач. Добавьте первую задачу! ✨";
+  display: block;
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* Эффект при наведении на кнопки фильтров активного состояния */
+.buttons button:active {
+  transform: scale(0.95);
+}
+
+/* Градиентная рамка для активной кнопки фильтра */
+.buttons button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+}
+
+/* Стили для заголовка (если добавите) */
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Счетчик задач (опционально) */
+.todo-count {
+  text-align: center;
+  padding: 15px;
+  background: #f8f9fa;
+  color: #666;
+  font-size: 14px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Анимация появления новых задач */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card {
+  animation: fadeInScale 0.3s ease-out;
+}
